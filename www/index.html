@@ -72,7 +72,6 @@
       font-size: 14px; font-weight: 800; cursor: pointer;
     }
 
-    /* Admin Drawer / Panel */
     .admin-box {
       background: #071120; color: #f8fafc;
       border: 1px solid rgba(34, 211, 238, 0.35);
@@ -136,43 +135,37 @@
   </header>
 
   <div class="container">
-    <!-- Live Notice -->
     <div class="card notice-card">
       <div class="notice-label">লাইভ নোটিশ</div>
       <div id="userNoticeText" class="notice-text">লোড হচ্ছে...</div>
     </div>
 
-    <!-- Exchange Stock View -->
     <div class="card">
       <div class="sec-head">
-        <div class="sec-title">মোবাইল এক্সচেঞ্জ স্টক</div>
+        <div class="sec-title">মোবাইল এক্সচেঞ্জ / ফোন স্টক</div>
         <div id="userExStats" class="sec-stats">স্টক: ০ | বিক্রি: ০</div>
       </div>
       <div id="userExList"><div class="item-sub">লোড হচ্ছে...</div></div>
     </div>
 
-    <!-- Accessories Stock View -->
     <div class="card">
       <div class="sec-head">
-        <div class="sec-title">মোবাইল এক্সেসরিজ স্টক</div>
+        <div class="sec-title">মোবাইল এক্সেসরিজ / শপ স্টক</div>
         <div id="userAccStats" class="sec-stats">স্টক: ০ | বিক্রি: ০</div>
       </div>
       <div id="userAccList"><div class="item-sub">লোড হচ্ছে...</div></div>
     </div>
 
-    <!-- Login Admin Button at Bottom -->
     <div class="admin-trigger-wrap">
       <button class="btn-admin-open" onclick="toggleAdminPanel()">লগইন অ্যাডমিন</button>
     </div>
 
-    <!-- Hidden Admin Controls Inside Same App -->
     <div id="adminSection" class="admin-box hidden">
       <div class="admin-top">
         <div class="admin-title">অ্যাডমিন কন্ট্রোল</div>
         <button class="btn-close-admin" onclick="closeAdminPanel()">বন্ধ করুন</button>
       </div>
 
-      <!-- PIN Gate -->
       <div id="adminPinBox">
         <label for="pinInput">অ্যাডমিন পিন দিন (ডিফল্ট: 1234)</label>
         <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="1234" />
@@ -180,7 +173,6 @@
         <div id="pinMsg" class="msg" style="color:#fca5a5;"></div>
       </div>
 
-      <!-- Unlocked Admin Panel -->
       <div id="adminWorkspace" class="hidden">
         <div class="grid-3">
           <button id="aTabNotice" class="tab-btn active" onclick="selectAdminTab('notice')">নোটিশ</button>
@@ -224,7 +216,7 @@
 
   <script>
     var DB_URL = "https://mobile-bd-plus-default-rtdb.firebaseio.com";
-    var ADMIN_PIN = "1357";
+    var ADMIN_PIN = "1234";
     var adminUnlocked = false;
     var activeAdminTab = "notice";
     var latestExData = {};
@@ -281,6 +273,52 @@
       return activeAdminTab === "exchange" ? "exchange_stock" : "accessories_stock";
     }
 
+    function parseCollection(node, basePath, outList) {
+      if (!node) return;
+      if (Array.isArray(node)) {
+        for (var idx = 0; idx < node.length; idx++) {
+          var el = node[idx];
+          if (el && typeof el === "object") {
+            pushNormalizedItem(el, basePath + "/" + idx, outList);
+          }
+        }
+        return;
+      }
+      if (typeof node === "object") {
+        var keys = Object.keys(node);
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var val = node[k];
+          if (val && typeof val === "object") {
+            pushNormalizedItem(val, basePath + "/" + k, outList);
+          }
+        }
+      }
+    }
+
+    function pushNormalizedItem(val, fullPath, outList) {
+      var title = val.title || val.name || val.model || val.productName || "Unnamed Item";
+      var price = Number(val.price || val.sellPrice || val.salePrice || val.rate || 0);
+      var rawQty = val.qty !== undefined ? val.qty : (val.stock !== undefined ? val.stock : (val.quantity !== undefined ? val.quantity : 1));
+      var qty = Number(rawQty || 0);
+      var sold = Number(val.sold || val.soldCount || (val.isSold === true ? 1 : 0) || 0);
+      var noteParts = [];
+      if (val.imei1) noteParts.push("IMEI: " + val.imei1);
+      else if (val.imei) noteParts.push("IMEI: " + val.imei);
+      if (val.condition) noteParts.push(val.condition);
+      if (val.note) noteParts.push(val.note);
+      if (val.category) noteParts.push(val.category);
+
+      outList.push({
+        id: fullPath,
+        title: title,
+        price: price,
+        qty: qty,
+        sold: sold,
+        note: noteParts.join(" | ")
+      });
+    }
+
     function syncAll() {
       fetch(DB_URL + "/notices/live.json")
         .then(function (r) { return r.json(); })
@@ -295,26 +333,40 @@
         })
         .catch(function () {});
 
-      fetch(DB_URL + "/exchange_stock.json")
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          latestExData = d || {};
-          renderUserStock("userExList", "userExStats", latestExData);
-          if (adminUnlocked && activeAdminTab === "exchange") renderAdminStockList();
-        })
-        .catch(function () {});
+      Promise.all([
+        fetch(DB_URL + "/exchange_stock.json").then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch(DB_URL + "/shops/mobile-bd-plus-phones/phones.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]).then(function (res) {
+        var exList = [];
+        parseCollection(res[0], "exchange_stock", exList);
+        parseCollection(res[1], "shops/mobile-bd-plus-phones/phones", exList);
 
-      fetch(DB_URL + "/accessories_stock.json")
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          latestAccData = d || {};
-          renderUserStock("userAccList", "userAccStats", latestAccData);
-          if (adminUnlocked && activeAdminTab === "accessories") renderAdminStockList();
-        })
-        .catch(function () {});
+        latestExData = {};
+        for (var i = 0; i < exList.length; i++) {
+          latestExData[exList[i].id] = exList[i];
+        }
+        renderUserStock("userExList", "userExStats", exList);
+        if (adminUnlocked && activeAdminTab === "exchange") renderAdminStockList();
+      });
+
+      Promise.all([
+        fetch(DB_URL + "/accessories_stock.json").then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch(DB_URL + "/mobile_bd_plus/mobile-bd-plus-live-shop/products.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]).then(function (res) {
+        var accList = [];
+        parseCollection(res[0], "accessories_stock", accList);
+        parseCollection(res[1], "mobile_bd_plus/mobile-bd-plus-live-shop/products", accList);
+
+        latestAccData = {};
+        for (var i = 0; i < accList.length; i++) {
+          latestAccData[accList[i].id] = accList[i];
+        }
+        renderUserStock("userAccList", "userAccStats", accList);
+        if (adminUnlocked && activeAdminTab === "accessories") renderAdminStockList();
+      });
     }
 
-    function renderUserStock(listId, statsId, dataObj) {
+    function renderUserStock(listId, statsId, itemsArr) {
       var listEl = document.getElementById(listId);
       var statsEl = document.getElementById(statsId);
       if (!listEl || !statsEl) return;
@@ -322,10 +374,10 @@
       var totalQty = 0;
       var totalSold = 0;
       var html = "";
-      var entries = Object.entries(dataObj || {}).reverse();
+      var rev = (itemsArr || []).slice().reverse();
 
-      for (var i = 0; i < entries.length; i++) {
-        var item = entries[i][1] || {};
+      for (var i = 0; i < rev.length; i++) {
+        var item = rev[i];
         var q = Number(item.qty || 0);
         var s = Number(item.sold || 0);
         totalQty += q;
@@ -438,15 +490,16 @@
               "<div class='admin-item-sub'>৳" + esc(item.price || 0) + " | স্টক: " + q + " | বিক্রি: " + s + "</div>" +
             "</div>" +
             "<div style='display:flex;gap:6px;'>" +
-              "<button class='btn-sell' onclick=\"sellAdminStock('" + id + "')\">বিক্রি (১)</button>" +
-              "<button class='btn-del' onclick=\"deleteAdminStock('" + id + "')\">মুছুন</button>" +
+              "<button class='btn-sell' onclick=\"sellAdminStock('" + encodeURIComponent(id) + "')\">বিক্রি (১)</button>" +
+              "<button class='btn-del' onclick=\"deleteAdminStock('" + encodeURIComponent(id) + "')\">মুছুন</button>" +
             "</div>" +
           "</div>";
       }
       listEl.innerHTML = html;
     }
 
-    function sellAdminStock(id) {
+    function sellAdminStock(encodedId) {
+      var id = decodeURIComponent(encodedId);
       var dataObj = activeAdminTab === "exchange" ? latestExData : latestAccData;
       var item = dataObj[id];
       var msg = document.getElementById("aStockMsg");
@@ -460,7 +513,7 @@
         return;
       }
 
-      fetch(DB_URL + "/" + getAdminPath() + "/" + id + ".json", {
+      fetch(DB_URL + "/" + id + ".json", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -482,8 +535,9 @@
         });
     }
 
-    function deleteAdminStock(id) {
-      fetch(DB_URL + "/" + getAdminPath() + "/" + id + ".json", { method: "DELETE" })
+    function deleteAdminStock(encodedId) {
+      var id = decodeURIComponent(encodedId);
+      fetch(DB_URL + "/" + id + ".json", { method: "DELETE" })
         .then(function () { syncAll(); })
         .catch(function () {});
     }
