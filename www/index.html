@@ -3,560 +3,493 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MOBILE BD PLUS — Unified Exchange & Accessories App</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
-            mono: ['"Inter"', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <title>MOBILE BD</title>
   <style>
-    * { -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Hind Siliguri', 'Inter', sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .chat-wallpaper {
-      background-color: #f3f6fa;
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 18px 18px;
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --navy: #0b1f3a;
+      --accent: #0284c7;
+      --cyan: #22d3ee;
+      --border: #e2e8f0;
     }
-    .dark .chat-wallpaper {
-      background-color: #09111e;
-      background-image: radial-gradient(#1e293b 1px, transparent 1px);
-      background-size: 18px 18px;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+    header {
+      background: var(--navy); color: #ffffff;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20;
     }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .brand { font-size: 17px; font-weight: 800; letter-spacing: 0.4px; }
+    .sub-brand { font-size: 11px; color: #bae6fd; margin-top: 2px; }
+    .live-badge {
+      background: rgba(34, 197, 94, 0.2); color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
-    .msg-anim { animation: fadeSlideUp 0.2s ease-out forwards; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .notice-card {
+      background: var(--navy); color: #ffffff; border: none;
+      border-left: 4px solid var(--cyan);
+    }
+    .notice-label { font-size: 11px; font-weight: 700; color: var(--cyan); }
+    .notice-text { font-size: 14px; margin-top: 5px; line-height: 1.45; }
+
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px;
+    }
+    .sec-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .sec-stats { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+    .stock-row {
+      padding: 9px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .stock-row:first-child { border-top: none; }
+    .item-title { font-size: 14px; font-weight: 700; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .item-right { text-align: right; font-size: 12px; white-space: nowrap; }
+    .qty-tag { font-weight: 800; color: #0f172a; }
+    .qty-out { font-weight: 800; color: #dc2626; }
+    .sold-tag { color: #d97706; font-weight: 700; margin-top: 2px; }
+
+    .admin-trigger-wrap { margin-top: 16px; text-align: center; }
+    .btn-admin-open {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid #0b1f3a; background: #ffffff; color: #0b1f3a;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Admin Drawer / Panel */
+    .admin-box {
+      background: #071120; color: #f8fafc;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 16px; padding: 16px; margin-top: 14px;
+    }
+    .admin-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .admin-title { font-size: 15px; font-weight: 800; color: var(--cyan); }
+    .btn-close-admin {
+      background: #162947; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+    input, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0f1e36; color: #ffffff; font-size: 14px; margin-bottom: 10px; outline: none;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 9px 6px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #0f1e36; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--cyan); color: #04101c; border-color: var(--cyan); }
+
+    .btn-save {
+      width: 100%; padding: 11px; border-radius: 10px; border: none;
+      background: var(--cyan); color: #04101c; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .btn-sell {
+      background: rgba(245, 158, 11, 0.2); color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4); padding: 6px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-del {
+      background: rgba(239, 68, 68, 0.2); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .admin-item {
+      background: #0f1e36; border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px; padding: 10px; margin-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .admin-item-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .msg { font-size: 12px; margin-top: 8px; min-height: 16px; color: #86efac; }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-800 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
-
-  <!-- Top Brand Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800 bg-[#0B1F3A] text-white shadow-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
-      <div class="flex min-w-0 items-center gap-2.5">
-        <button id="backToHomeBtn" type="button" onclick="goHomeMenu()" class="hidden shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-white/25">
-          ← হোম
-        </button>
-        <div class="min-w-0">
-          <h1 id="headerTitleText" class="truncate text-base font-bold tracking-tight sm:text-lg">MOBILE BD PLUS</h1>
-          <p id="headerSubText" class="truncate text-[11px] text-cyan-200/90 sm:text-xs">এক্সচেঞ্জ ও এক্সেসরিজ লাইভ স্টক অ্যাপ</p>
-        </div>
-      </div>
-
-      <div class="flex shrink-0 items-center gap-1.5">
-        <span id="liveBadge" class="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
-          🟢 লাইভ
-        </span>
-        <button type="button" onclick="toggleTheme()" aria-label="থিম পরিবর্তন" class="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-200 hover:bg-slate-700">
-          <span id="themeIcon">🌙</span>
-        </button>
-        <button type="button" onclick="openNoticeConfigModal()" aria-label="ক্লাউড সেটিংস" class="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-200 hover:bg-slate-700">
-          ⚙️
-        </button>
-      </div>
+<body>
+  <header>
+    <div>
+      <div class="brand">MOBILE BD</div>
+      <div class="sub-brand">এক্সচেঞ্জ ও এক্সেসরিজ লাইভ স্টক</div>
     </div>
+    <span class="live-badge">● লাইভ</span>
   </header>
 
-  <!-- Live Admin Notice Banner -->
-  <div id="adminNoticeBanner" class="mx-auto mt-3 hidden max-w-5xl px-3 sm:px-5">
-    <div class="rounded-2xl border-l-4 border-amber-500 bg-amber-50 p-3.5 text-amber-950 shadow-sm dark:bg-amber-950/50 dark:text-amber-100">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <div id="adminNoticeTitle" class="text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">📢 অ্যাডমিন নোটিশ</div>
-          <p id="adminNoticeBody" class="mt-0.5 text-xs leading-relaxed sm:text-sm"></p>
+  <div class="container">
+    <!-- Live Notice -->
+    <div class="card notice-card">
+      <div class="notice-label">লাইভ নোটিশ</div>
+      <div id="userNoticeText" class="notice-text">লোড হচ্ছে...</div>
+    </div>
+
+    <!-- Exchange Stock View -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">মোবাইল এক্সচেঞ্জ স্টক</div>
+        <div id="userExStats" class="sec-stats">স্টক: ০ | বিক্রি: ০</div>
+      </div>
+      <div id="userExList"><div class="item-sub">লোড হচ্ছে...</div></div>
+    </div>
+
+    <!-- Accessories Stock View -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">মোবাইল এক্সেসরিজ স্টক</div>
+        <div id="userAccStats" class="sec-stats">স্টক: ০ | বিক্রি: ০</div>
+      </div>
+      <div id="userAccList"><div class="item-sub">লোড হচ্ছে...</div></div>
+    </div>
+
+    <!-- Login Admin Button at Bottom -->
+    <div class="admin-trigger-wrap">
+      <button class="btn-admin-open" onclick="toggleAdminPanel()">লগইন অ্যাডমিন</button>
+    </div>
+
+    <!-- Hidden Admin Controls Inside Same App -->
+    <div id="adminSection" class="admin-box hidden">
+      <div class="admin-top">
+        <div class="admin-title">অ্যাডমিন কন্ট্রোল</div>
+        <button class="btn-close-admin" onclick="closeAdminPanel()">বন্ধ করুন</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinBox">
+        <label for="pinInput">অ্যাডমিন পিন দিন (ডিফল্ট: 1234)</label>
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="1234" />
+        <button class="btn-save" onclick="verifyPin()">অ্যাডমিন আনলক করুন</button>
+        <div id="pinMsg" class="msg" style="color:#fca5a5;"></div>
+      </div>
+
+      <!-- Unlocked Admin Panel -->
+      <div id="adminWorkspace" class="hidden">
+        <div class="grid-3">
+          <button id="aTabNotice" class="tab-btn active" onclick="selectAdminTab('notice')">নোটিশ</button>
+          <button id="aTabEx" class="tab-btn" onclick="selectAdminTab('exchange')">এক্সচেঞ্জ</button>
+          <button id="aTabAcc" class="tab-btn" onclick="selectAdminTab('accessories')">এক্সেসরিজ</button>
         </div>
-        <button type="button" onclick="document.getElementById('adminNoticeBanner').classList.add('hidden')" class="text-xs font-bold text-amber-700 dark:text-amber-300">✕</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- HOME MENU: 2 SEPARATE INTERFACES (EXCHANGE ON TOP, ACCESSORIES BELOW) -->
-  <section id="homeMenuView" class="mx-auto flex max-w-3xl flex-col gap-4 px-3 py-5 sm:px-5">
-    <button type="button" onclick="openSubApp('exchange')" class="group w-full rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-purple-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div class="mb-2 flex items-center justify-between">
-        <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-800 dark:bg-purple-950 dark:text-purple-300">অপশন ০১ • এক্সচেঞ্জ সিস্টেম</span>
-        <span class="text-lg font-bold text-purple-600 transition group-hover:translate-x-1">→</span>
-      </div>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white">📱 মোবাইল এক্সচেঞ্জ ও স্টক ম্যানেজার</h2>
-      <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
-        IMEI 1/2 ট্র্যাকিং, এক্সচেঞ্জ/ব্যবহৃত/ব্র্যান্ড নিউ ক্যাটাগরি, কাস্টমার নাম-ফোন-NID ও ছবি রেকর্ড, বিক্রি মার্ক এবং নিট লাভের হিসাব।
-      </p>
-      <div id="homeExchangeStats" class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-purple-700 dark:text-purple-300">
-        <span class="rounded-lg bg-purple-50 px-2.5 py-1 dark:bg-purple-950/60">স্টক: ০ টি</span>
-        <span class="rounded-lg bg-purple-50 px-2.5 py-1 dark:bg-purple-950/60">বিক্রি: ০ টি</span>
-      </div>
-    </button>
-
-    <button type="button" onclick="openSubApp('accessories')" class="group w-full rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-teal-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div class="mb-2 flex items-center justify-between">
-        <span class="rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-300">অপশন ০২ • এক্সেসরিজ বট</span>
-        <span class="text-lg font-bold text-teal-600 transition group-hover:translate-x-1">→</span>
-      </div>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white">🤖 মোবাইল এক্সেসরিজ লাইভ স্টক বট</h2>
-      <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
-        চ্যাট কমান্ডে প্রোডাক্টের কেনা দাম, বিক্রি দাম, স্টক পিস, কম স্টক অ্যালার্ট এবং মোট স্টক হিসাব দেখার আলাদা বট ইন্টারফেস।
-      </p>
-      <div id="homeAccStats" class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-teal-700 dark:text-teal-300">
-        <span class="rounded-lg bg-teal-50 px-2.5 py-1 dark:bg-teal-950/60">আইটেম: ০টি</span>
-        <span class="rounded-lg bg-teal-50 px-2.5 py-1 dark:bg-teal-950/60">স্টক: ০ পিস</span>
-      </div>
-    </button>
-  </section>
-
-  <!-- INTERFACE 1: EXCHANGE & PHONE MANAGER -->
-  <section id="exchangeInterface" class="mx-auto hidden max-w-5xl space-y-4 px-3 pb-20 pt-4 sm:px-5">
-    <div class="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-        <div class="text-xs text-slate-500">দোকানে স্টক</div>
-        <div id="exStatInStock" class="mt-1 text-xl font-bold">০ টি</div>
-        <div id="exStatExchangeCount" class="text-[11px] text-slate-500">এক্সচেঞ্জ: ০ টি</div>
-      </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-        <div class="text-xs text-slate-500">বিক্রি হয়েছে</div>
-        <div id="exStatSold" class="mt-1 text-xl font-bold">০ টি</div>
-        <div id="exStatTotal" class="text-[11px] text-slate-500">মোট রেকর্ড: ০ টি</div>
-      </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-        <div class="text-xs text-slate-500">স্টক কেনা মূল্য</div>
-        <div id="exStatBuyVal" class="mt-1 text-lg font-bold text-amber-600">৳ 0</div>
-        <div id="exStatSellVal" class="text-[11px] text-slate-500">সম্ভাব্য বিক্রি: ৳ 0</div>
-      </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-        <div class="text-xs text-slate-500">মোট নিট লাভ</div>
-        <div id="exStatProfit" class="mt-1 text-lg font-bold text-emerald-600">৳ 0</div>
-        <div class="text-[11px] text-slate-500">বিক্রিত ফোন থেকে</div>
-      </div>
-    </div>
-
-    <div class="space-y-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-      <input id="exSearchInput" type="text" oninput="renderExchangeList()" placeholder="মডেল, IMEI, কালার বা কাস্টমার দিয়ে খুঁজুন..." class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800" />
-      <div class="no-scrollbar flex gap-2 overflow-x-auto">
-        <button type="button" onclick="setExFilter('all')" data-exfilter="all" class="ex-pill rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white dark:bg-emerald-600">সব</button>
-        <button type="button" onclick="setExFilter('in_stock')" data-exfilter="in_stock" class="ex-pill rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold dark:bg-slate-800">🟢 স্টকে আছে</button>
-        <button type="button" onclick="setExFilter('exchange')" data-exfilter="exchange" class="ex-pill rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold dark:bg-slate-800">🔄 এক্সচেঞ্জ</button>
-        <button type="button" onclick="setExFilter('pre_owned')" data-exfilter="pre_owned" class="ex-pill rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold dark:bg-slate-800">📱 ব্যবহৃত</button>
-        <button type="button" onclick="setExFilter('new')" data-exfilter="new" class="ex-pill rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold dark:bg-slate-800">✨ নতুন</button>
-        <button type="button" onclick="setExFilter('sold')" data-exfilter="sold" class="ex-pill rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold dark:bg-slate-800">✅ বিক্রি</button>
-      </div>
-    </div>
-
-    <div id="exchangeCardsGrid" class="grid grid-cols-1 gap-3.5 md:grid-cols-2"></div>
-  </section>
-
-  <!-- INTERFACE 2: ACCESSORIES CHAT BOT -->
-  <section id="accessoriesInterface" class="mx-auto hidden max-w-2xl px-3 pb-6 pt-3 sm:px-5">
-    <div class="flex h-[76vh] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-800/80">
-        <span>আইটেম: <strong id="accSummaryItems">০টি</strong> | স্টক: <strong id="accSummaryStock">০ পিস</strong></span>
-        <button type="button" onclick="runAccCommand('সব প্রোডাক্ট দেখাও')" class="font-bold text-teal-600 dark:text-teal-400">সব তালিকা</button>
-      </div>
-
-      <div id="accChatBox" class="chat-wallpaper flex-1 space-y-3 overflow-y-auto p-3.5"></div>
-
-      <div class="no-scrollbar flex gap-2 overflow-x-auto border-t border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
-        <button type="button" onclick="runAccCommand('সব প্রোডাক্ট দেখাও')" class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold dark:bg-slate-800">📦 সব প্রোডাক্ট</button>
-        <button type="button" onclick="runAccCommand('মোট হিসাব দেখাও')" class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold dark:bg-slate-800">💰 মোট হিসাব</button>
-        <button type="button" onclick="runAccCommand('কম স্টক দেখাও')" class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold dark:bg-slate-800">⚠️ কম স্টক</button>
-      </div>
-
-      <form onsubmit="handleAccSubmit(event)" class="flex items-center gap-2 border-t border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
-        <input id="accChatInput" type="text" autocomplete="off" placeholder="প্রোডাক্টের নাম লিখুন (যেমন: রাউটার, ONU, ডিসপ্লে)..." class="flex-1 rounded-2xl bg-slate-100 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 dark:bg-slate-800" />
-        <button type="submit" class="h-10 w-10 rounded-2xl bg-teal-600 font-bold text-white hover:bg-teal-700">➤</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Cloud & Notice Endpoint Modal -->
-  <div id="cloudConfigModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/70 p-4">
-    <div class="w-full max-w-md space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900 msg-anim">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">🌐 লাইভ Firebase ও রুম সেটিংস</h3>
-        <button type="button" onclick="closeCloudConfigModal()" class="h-8 w-8 rounded-xl bg-slate-100 font-bold dark:bg-slate-800">✕</button>
-      </div>
-      <div>
-        <label class="mb-1 block text-xs font-semibold">Firebase Realtime Database URL</label>
-        <input id="cfgFirebaseUrl" type="url" class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-800" />
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="mb-1 block text-xs font-semibold">এক্সচেঞ্জ রুম ID</label>
-          <input id="cfgExRoom" type="text" class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-800" />
+        <div id="aNoticeBox">
+          <label for="aNoticeInput">লাইভ নোটিশ লিখুন</label>
+          <textarea id="aNoticeInput" rows="3" placeholder="নতুন নোটিশ বা অফার লিখুন..."></textarea>
+          <button class="btn-save" onclick="saveAdminNotice()">নোটিশ সেভ করুন</button>
+          <div id="aNoticeMsg" class="msg"></div>
         </div>
-        <div>
-          <label class="mb-1 block text-xs font-semibold">এক্সেসরিজ রুম ID</label>
-          <input id="cfgAccRoom" type="text" class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-800" />
+
+        <div id="aStockBox" class="hidden">
+          <label for="aTitle">পণ্যের নাম / মডেল</label>
+          <input id="aTitle" type="text" placeholder="যেমন: iPhone 13 / 20W Charger" />
+
+          <div class="grid-2">
+            <div>
+              <label for="aPrice">দাম (টাকা)</label>
+              <input id="aPrice" type="number" placeholder="42000" />
+            </div>
+            <div>
+              <label for="aQty">স্টক পরিমাণ</label>
+              <input id="aQty" type="number" placeholder="3" />
+            </div>
+          </div>
+
+          <label for="aNote">IMEI / বিবরণ</label>
+          <input id="aNote" type="text" placeholder="যেমন: ফ্রেশ / IMEI" />
+
+          <button class="btn-save" onclick="addAdminStock()">স্টকে যোগ করুন</button>
+          <div id="aStockMsg" class="msg"></div>
+
+          <div id="aStockList"></div>
         </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeCloudConfigModal()" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-800">বন্ধ</button>
-        <button type="button" onclick="saveCloudConfig()" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white">সেভ ও সিঙ্ক</button>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      'use strict';
+    var DB_URL = "https://mobile-bd-plus-default-rtdb.firebaseio.com";
+    var ADMIN_PIN = "1357";
+    var adminUnlocked = false;
+    var activeAdminTab = "notice";
+    var latestExData = {};
+    var latestAccData = {};
 
-      const KEYS = {
-        CFG: 'mbp_unified_cfg_v1',
-        EX_PHONES: 'mbp_phones_v2',
-        ACC_PRODS: 'mbp_live_products_v1',
-        THEME: 'mbp_theme_v2'
-      };
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      const DEFAULT_CFG = {
-        firebaseUrl: 'https://mobile-bd-plus-default-rtdb.firebaseio.com',
-        exRoom: 'mobile-bd-plus-phones',
-        accRoom: 'mobile-bd-plus-live-shop'
-      };
-
-      let cfg = { ...DEFAULT_CFG };
-      let exPhones = [];
-      let accProducts = [];
-      let accChat = [];
-      let exFilter = 'all';
-
-      function bnToEn(s) {
-        const m = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
-        return String(s || '').replace(/[০-৯]/g, (d) => m[d] || d);
+    function toggleAdminPanel() {
+      var box = document.getElementById("adminSection");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) {
+        box.scrollIntoView({ behavior: "smooth" });
       }
+    }
 
-      function enToBn(n) {
-        const m = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
-        return String(n ?? 0).replace(/[0-9]/g, (d) => m[d] || d);
+    function closeAdminPanel() {
+      document.getElementById("adminSection").classList.add("hidden");
+    }
+
+    function verifyPin() {
+      var pin = document.getElementById("pinInput").value.trim();
+      var msg = document.getElementById("pinMsg");
+      if (pin === ADMIN_PIN) {
+        adminUnlocked = true;
+        msg.textContent = "";
+        document.getElementById("adminPinBox").classList.add("hidden");
+        document.getElementById("adminWorkspace").classList.remove("hidden");
+        renderAdminStockList();
+      } else {
+        msg.textContent = "ভুল পিন! সঠিক পিন দিন।";
       }
+    }
 
-      function fmtTk(n) {
-        return '৳ ' + enToBn(Math.round(Number(n) || 0).toLocaleString('en-IN'));
+    function selectAdminTab(tab) {
+      activeAdminTab = tab;
+      document.getElementById("aTabNotice").classList.toggle("active", tab === "notice");
+      document.getElementById("aTabEx").classList.toggle("active", tab === "exchange");
+      document.getElementById("aTabAcc").classList.toggle("active", tab === "accessories");
+
+      document.getElementById("aNoticeBox").classList.toggle("hidden", tab !== "notice");
+      document.getElementById("aStockBox").classList.toggle("hidden", tab === "notice");
+      if (tab !== "notice") {
+        renderAdminStockList();
       }
+    }
 
-      function esc(s) {
-        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
-      }
+    function getAdminPath() {
+      return activeAdminTab === "exchange" ? "exchange_stock" : "accessories_stock";
+    }
 
-      function loadAllLocal() {
-        try {
-          const c = JSON.parse(localStorage.getItem(KEYS.CFG) || '{}');
-          cfg = { ...DEFAULT_CFG, ...c };
-        } catch {}
-        try {
-          const p = JSON.parse(localStorage.getItem(KEYS.EX_PHONES) || '[]');
-          if (Array.isArray(p)) exPhones = p;
-        } catch {}
-        try {
-          const a = JSON.parse(localStorage.getItem(KEYS.ACC_PRODS) || '[]');
-          if (Array.isArray(a)) accProducts = a;
-        } catch {}
-      }
-
-      function getFbBase() {
-        const raw = (cfg.firebaseUrl || '').trim().replace(/\/+$/, '');
-        if (!raw) return null;
-        return raw.includes('console.firebase.google.com')
-          ? 'https://mobile-bd-plus-default-rtdb.firebaseio.com'
-          : raw;
-      }
-
-      async function pullAllLive() {
-        const base = getFbBase();
-        if (!base) return;
-        try {
-          const exUrl = `${base}/shops/${encodeURIComponent(cfg.exRoom)}.json`;
-          const accUrl = `${base}/mobile_bd_plus/${encodeURIComponent(cfg.accRoom)}.json`;
-          const noticeUrl = `${base}/notices/mobile-bd-plus-main.json`;
-
-          const [exRes, accRes, noRes] = await Promise.all([
-            fetch(exUrl, { cache: 'no-store' }).catch(() => null),
-            fetch(accUrl, { cache: 'no-store' }).catch(() => null),
-            fetch(noticeUrl, { cache: 'no-store' }).catch(() => null)
-          ]);
-
-          if (exRes && exRes.ok) {
-            const exData = await exRes.json();
-            if (exData && Array.isArray(exData.phones)) {
-              exPhones = exData.phones;
-              localStorage.setItem(KEYS.EX_PHONES, JSON.stringify(exPhones));
-            }
+    function syncAll() {
+      fetch(DB_URL + "/notices/live.json")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var txt = (d && d.text && d.text.trim()) ? d.text.trim() : "কোনো লাইভ নোটিশ নেই।";
+          var uEl = document.getElementById("userNoticeText");
+          if (uEl) uEl.textContent = txt;
+          var aInput = document.getElementById("aNoticeInput");
+          if (aInput && document.activeElement !== aInput) {
+            aInput.value = (d && d.text) ? d.text : "";
           }
+        })
+        .catch(function () {});
 
-          if (accRes && accRes.ok) {
-            const accData = await accRes.json();
-            if (accData && Array.isArray(accData.products)) {
-              accProducts = accData.products;
-              localStorage.setItem(KEYS.ACC_PRODS, JSON.stringify(accProducts));
-            }
-          }
+      fetch(DB_URL + "/exchange_stock.json")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          latestExData = d || {};
+          renderUserStock("userExList", "userExStats", latestExData);
+          if (adminUnlocked && activeAdminTab === "exchange") renderAdminStockList();
+        })
+        .catch(function () {});
 
-          if (noRes && noRes.ok) {
-            const noticeData = await noRes.json();
-            renderNoticeBanner(noticeData);
-          }
+      fetch(DB_URL + "/accessories_stock.json")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          latestAccData = d || {};
+          renderUserStock("userAccList", "userAccStats", latestAccData);
+          if (adminUnlocked && activeAdminTab === "accessories") renderAdminStockList();
+        })
+        .catch(function () {});
+    }
 
-          updateHomeSummaries();
-          renderExchangeSection();
-          renderAccSummary();
-        } catch {}
+    function renderUserStock(listId, statsId, dataObj) {
+      var listEl = document.getElementById(listId);
+      var statsEl = document.getElementById(statsId);
+      if (!listEl || !statsEl) return;
+
+      var totalQty = 0;
+      var totalSold = 0;
+      var html = "";
+      var entries = Object.entries(dataObj || {}).reverse();
+
+      for (var i = 0; i < entries.length; i++) {
+        var item = entries[i][1] || {};
+        var q = Number(item.qty || 0);
+        var s = Number(item.sold || 0);
+        totalQty += q;
+        totalSold += s;
+
+        var qtyHtml = q > 0
+          ? "<div class='qty-tag'>স্টক: " + q + " টি</div>"
+          : "<div class='qty-out'>স্টক আউট</div>";
+
+        html +=
+          "<div class='stock-row'>" +
+            "<div>" +
+              "<div class='item-title'>" + esc(item.title) + "</div>" +
+              "<div class='item-sub'>দাম: ৳" + esc(item.price || 0) + (item.note ? " | " + esc(item.note) : "") + "</div>" +
+            "</div>" +
+            "<div class='item-right'>" +
+              qtyHtml +
+              "<div class='sold-tag'>বিক্রি: " + s + "</div>" +
+            "</div>" +
+          "</div>";
       }
 
-      function renderNoticeBanner(n) {
-        const banner = document.getElementById('adminNoticeBanner');
-        if (!banner) return;
-        if (n && n.active && String(n.message || '').trim()) {
-          document.getElementById('adminNoticeTitle').textContent = '📢 ' + (n.title || 'অ্যাডমিন নোটিশ');
-          document.getElementById('adminNoticeBody').textContent = n.message;
-          banner.classList.remove('hidden');
-        } else {
-          banner.classList.add('hidden');
-        }
-      }
+      statsEl.textContent = "স্টক: " + totalQty + " | বিক্রি: " + totalSold;
+      listEl.innerHTML = html || "<div class='item-sub'>কোনো আইটেম নেই।</div>";
+    }
 
-      function updateHomeSummaries() {
-        const inStock = exPhones.filter((p) => p.status === 'in_stock').length;
-        const sold = exPhones.filter((p) => p.status === 'sold').length;
-        document.getElementById('homeExchangeStats').innerHTML = `
-          <span class="rounded-lg bg-purple-50 px-2.5 py-1 dark:bg-purple-950/60">স্টক: ${enToBn(inStock)} টি</span>
-          <span class="rounded-lg bg-purple-50 px-2.5 py-1 dark:bg-purple-950/60">বিক্রি: ${enToBn(sold)} টি</span>
-        `;
-
-        const totalPcs = accProducts.reduce((s, p) => s + (Number(p.stock) || 0), 0);
-        document.getElementById('homeAccStats').innerHTML = `
-          <span class="rounded-lg bg-teal-50 px-2.5 py-1 dark:bg-teal-950/60">আইটেম: ${enToBn(accProducts.length)}টি</span>
-          <span class="rounded-lg bg-teal-50 px-2.5 py-1 dark:bg-teal-950/60">স্টক: ${enToBn(totalPcs)} পিস</span>
-        `;
-      }
-
-      window.openSubApp = function (mode) {
-        document.getElementById('homeMenuView').classList.add('hidden');
-        document.getElementById('backToHomeBtn').classList.remove('hidden');
-        document.getElementById('backToHomeBtn').classList.add('inline-flex');
-
-        if (mode === 'exchange') {
-          document.getElementById('exchangeInterface').classList.remove('hidden');
-          document.getElementById('accessoriesInterface').classList.add('hidden');
-          document.getElementById('headerTitleText').textContent = 'মোবাইল এক্সচেঞ্জ ও স্টক';
-          document.getElementById('headerSubText').textContent = 'IMEI, কাস্টমার রেকর্ড ও হিসাব';
-          renderExchangeSection();
-        } else {
-          document.getElementById('accessoriesInterface').classList.remove('hidden');
-          document.getElementById('exchangeInterface').classList.add('hidden');
-          document.getElementById('headerTitleText').textContent = 'মোবাইল এক্সেসরিজ বট';
-          document.getElementById('headerSubText').textContent = 'চ্যাট কমান্ডে দাম ও স্টক দেখুন';
-          renderAccSummary();
-          renderAccChat();
-        }
-      };
-
-      window.goHomeMenu = function () {
-        document.getElementById('homeMenuView').classList.remove('hidden');
-        document.getElementById('exchangeInterface').classList.add('hidden');
-        document.getElementById('accessoriesInterface').classList.add('hidden');
-        document.getElementById('backToHomeBtn').classList.add('hidden');
-        document.getElementById('backToHomeBtn').classList.remove('inline-flex');
-        document.getElementById('headerTitleText').textContent = 'MOBILE BD PLUS';
-        document.getElementById('headerSubText').textContent = 'এক্সচেঞ্জ ও এক্সেসরিজ লাইভ স্টক অ্যাপ';
-        updateHomeSummaries();
-      };
-
-      window.setExFilter = function (f) {
-        exFilter = f;
-        document.querySelectorAll('.ex-pill').forEach((b) => {
-          const active = b.dataset.exfilter === f;
-          b.className = active
-            ? 'ex-pill rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white dark:bg-emerald-600'
-            : 'ex-pill rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold dark:bg-slate-800';
+    function saveAdminNotice() {
+      var text = document.getElementById("aNoticeInput").value.trim();
+      var msg = document.getElementById("aNoticeMsg");
+      fetch(DB_URL + "/notices/live.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text, updatedAt: Date.now() })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          msg.style.color = "#86efac";
+          msg.textContent = "নোটিশ আপডেট হয়েছে!";
+          syncAll();
+        })
+        .catch(function (e) {
+          msg.style.color = "#fca5a5";
+          msg.textContent = "নোটিশ সেভ হয়নি: " + e.message;
         });
-        renderExchangeList();
-      };
+    }
 
-      function renderExchangeSection() {
-        const inStock = exPhones.filter((p) => p.status === 'in_stock');
-        const sold = exPhones.filter((p) => p.status === 'sold');
-        const exCount = inStock.filter((p) => p.condition === 'exchange').length;
-        const buyVal = inStock.reduce((s, p) => s + (Number(p.buyPrice) || 0), 0);
-        const sellVal = inStock.reduce((s, p) => s + (Number(p.sellPrice) || 0), 0);
-        const profit = sold.reduce((s, p) => s + ((Number(p.soldPrice ?? p.sellPrice) || 0) - (Number(p.buyPrice) || 0)), 0);
+    function addAdminStock() {
+      var title = document.getElementById("aTitle").value.trim();
+      var price = Number(document.getElementById("aPrice").value || 0);
+      var qty = Number(document.getElementById("aQty").value || 0);
+      var note = document.getElementById("aNote").value.trim();
+      var msg = document.getElementById("aStockMsg");
 
-        document.getElementById('exStatInStock').textContent = `${enToBn(inStock.length)} টি`;
-        document.getElementById('exStatExchangeCount').textContent = `এক্সচেঞ্জ: ${enToBn(exCount)} টি`;
-        document.getElementById('exStatSold').textContent = `${enToBn(sold.length)} টি`;
-        document.getElementById('exStatTotal').textContent = `মোট রেকর্ড: ${enToBn(exPhones.length)} টি`;
-        document.getElementById('exStatBuyVal').textContent = fmtTk(buyVal);
-        document.getElementById('exStatSellVal').textContent = `সম্ভাব্য বিক্রি: ${fmtTk(sellVal)}`;
-        document.getElementById('exStatProfit').textContent = fmtTk(profit);
-        renderExchangeList();
+      if (!title) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "পণ্যের নাম দিন।";
+        return;
       }
 
-      window.renderExchangeList = function () {
-        const q = (document.getElementById('exSearchInput')?.value || '').trim().toLowerCase();
-        const grid = document.getElementById('exchangeCardsGrid');
-        if (!grid) return;
-
-        const list = exPhones.filter((p) => {
-          if (exFilter === 'in_stock' && p.status !== 'in_stock') return false;
-          if (exFilter === 'sold' && p.status !== 'sold') return false;
-          if (exFilter === 'exchange' && p.condition !== 'exchange') return false;
-          if (exFilter === 'pre_owned' && p.condition !== 'pre_owned') return false;
-          if (exFilter === 'new' && p.condition !== 'new') return false;
-          if (!q) return true;
-          return `${p.model || ''} ${p.variant || ''} ${p.color || ''} ${p.imei1 || ''} ${p.sellerName || ''}`.toLowerCase().includes(q);
+      fetch(DB_URL + "/" + getAdminPath() + ".json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title,
+          price: price,
+          qty: qty,
+          sold: 0,
+          note: note,
+          createdAt: Date.now()
+        })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          document.getElementById("aTitle").value = "";
+          document.getElementById("aPrice").value = "";
+          document.getElementById("aQty").value = "";
+          document.getElementById("aNote").value = "";
+          msg.style.color = "#86efac";
+          msg.textContent = "স্টকে যুক্ত হয়েছে!";
+          syncAll();
+        })
+        .catch(function (e) {
+          msg.style.color = "#fca5a5";
+          msg.textContent = "যোগ করা যায়নি: " + e.message;
         });
+    }
 
-        if (list.length === 0) {
-          grid.innerHTML = '<div class="col-span-full rounded-2xl bg-white p-6 text-center text-sm text-slate-500 dark:bg-slate-900">কোনো রেকর্ড পাওয়া যায়নি।</div>';
-          return;
-        }
+    function renderAdminStockList() {
+      var listEl = document.getElementById("aStockList");
+      if (!listEl) return;
+      var dataObj = activeAdminTab === "exchange" ? latestExData : latestAccData;
+      var entries = Object.entries(dataObj || {}).reverse();
 
-        grid.innerHTML = list.map((p) => {
-          const isSold = p.status === 'sold';
-          return `
-            <article class="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-purple-700 dark:text-purple-300">${esc(p.condition || 'exchange')} • ${esc(p.color || '')}</div>
-                  <h3 class="text-base font-bold">${esc(p.model || '')} <span class="text-xs font-normal text-slate-500">(${esc(p.variant || '')})</span></h3>
-                </div>
-                <span class="rounded-xl px-2.5 py-1 text-xs font-bold ${isSold ? 'bg-slate-200 text-slate-700 dark:bg-slate-800' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'}">
-                  ${isSold ? 'বিক্রি' : 'স্টকে'}
-                </span>
-              </div>
-              <div class="rounded-xl bg-slate-50 p-2.5 font-mono text-xs dark:bg-slate-800/70">
-                IMEI 1: <strong>${esc(p.imei1 || '')}</strong>${p.imei2 ? `<br/>IMEI 2: ${esc(p.imei2)}` : ''}
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="rounded-xl bg-amber-50 p-2 dark:bg-amber-950/30">কেনা: <strong>${fmtTk(p.buyPrice)}</strong></div>
-                <div class="rounded-xl bg-emerald-50 p-2 dark:bg-emerald-950/30">বিক্রি: <strong>${fmtTk(isSold ? (p.soldPrice ?? p.sellPrice) : p.sellPrice)}</strong></div>
-              </div>
-              ${(p.sellerName || p.sellerNid || p.photoData) ? `
-                <div class="flex items-center gap-2.5 rounded-xl bg-purple-50/70 p-2 text-xs dark:bg-purple-950/25">
-                  ${p.photoData ? `<img src="${p.photoData}" alt="Photo" class="h-12 w-12 rounded-lg object-cover" />` : ''}
-                  <div>
-                    ${p.sellerName ? `<div>কাস্টমার: <strong>${esc(p.sellerName)}</strong> ${p.sellerPhone ? `(${esc(p.sellerPhone)})` : ''}</div>` : ''}
-                    ${p.sellerNid ? `<div>${esc(p.sellerNid)}</div>` : ''}
-                  </div>
-                </div>` : ''}
-            </article>
-          `;
-        }).join('');
-      };
-
-      function renderAccSummary() {
-        const pcs = accProducts.reduce((s, p) => s + (Number(p.stock) || 0), 0);
-        document.getElementById('accSummaryItems').textContent = `${enToBn(accProducts.length)}টি`;
-        document.getElementById('accSummaryStock').textContent = `${enToBn(pcs)} পিস`;
+      if (entries.length === 0) {
+        listEl.innerHTML = "<div class='admin-item-sub' style='margin-top:8px;'>কোনো আইটেম নেই।</div>";
+        return;
       }
 
-      window.runAccCommand = function (cmd) {
-        accChat.push({ sender: 'user', text: cmd });
-        const norm = bnToEn(cmd).toLowerCase();
+      var html = "";
+      for (var i = 0; i < entries.length; i++) {
+        var id = entries[i][0];
+        var item = entries[i][1] || {};
+        var q = Number(item.qty || 0);
+        var s = Number(item.sold || 0);
 
-        if (norm.includes('সব') || norm.includes('তালিকা')) {
-          accChat.push({ sender: 'bot', type: 'list', title: `📦 সব এক্সেসরিজ (${enToBn(accProducts.length)}টি)`, items: accProducts });
-        } else if (norm.includes('হিসাব') || norm.includes('মোট')) {
-          const buyTot = accProducts.reduce((s, p) => s + (Number(p.buyPrice) || 0) * (Number(p.stock) || 0), 0);
-          const sellTot = accProducts.reduce((s, p) => s + (Number(p.sellPrice) || 0) * (Number(p.stock) || 0), 0);
-          accChat.push({ sender: 'bot', text: `💰 মোট কেনা মূল্য: ${fmtTk(buyTot)}\n💵 মোট বিক্রি মূল্য: ${fmtTk(sellTot)}\n📈 সম্ভাব্য লাভ: ${fmtTk(sellTot - buyTot)}` });
-        } else if (norm.includes('কম স্টক')) {
-          const low = accProducts.filter((p) => (Number(p.stock) || 0) <= 3);
-          accChat.push({ sender: 'bot', type: 'list', title: `⚠️ কম স্টক (${enToBn(low.length)}টি)`, items: low });
-        } else {
-          const q = norm.replace(/(দাম কত|কত টাকা|স্টক কত)/g, '').trim();
-          const matches = accProducts.filter((p) => String(p.name || '').toLowerCase().includes(q));
-          if (matches.length > 0) {
-            accChat.push({ sender: 'bot', type: 'list', title: `🔎 ফলাফল (${enToBn(matches.length)}টি)`, items: matches });
-          } else {
-            accChat.push({ sender: 'bot', text: `"${cmd}" নামে কোনো এক্সেসরিজ পাওয়া যায়নি।` });
-          }
-        }
-        renderAccChat();
-      };
+        html +=
+          "<div class='admin-item'>" +
+            "<div>" +
+              "<div style='font-size:13px;font-weight:700;'>" + esc(item.title) + "</div>" +
+              "<div class='admin-item-sub'>৳" + esc(item.price || 0) + " | স্টক: " + q + " | বিক্রি: " + s + "</div>" +
+            "</div>" +
+            "<div style='display:flex;gap:6px;'>" +
+              "<button class='btn-sell' onclick=\"sellAdminStock('" + id + "')\">বিক্রি (১)</button>" +
+              "<button class='btn-del' onclick=\"deleteAdminStock('" + id + "')\">মুছুন</button>" +
+            "</div>" +
+          "</div>";
+      }
+      listEl.innerHTML = html;
+    }
 
-      window.handleAccSubmit = function (e) {
-        e.preventDefault();
-        const inp = document.getElementById('accChatInput');
-        const val = (inp.value || '').trim();
-        if (!val) return;
-        inp.value = '';
-        runAccCommand(val);
-      };
+    function sellAdminStock(id) {
+      var dataObj = activeAdminTab === "exchange" ? latestExData : latestAccData;
+      var item = dataObj[id];
+      var msg = document.getElementById("aStockMsg");
+      if (!item) return;
 
-      function renderAccChat() {
-        const box = document.getElementById('accChatBox');
-        if (!box) return;
-        if (accChat.length === 0) {
-          accChat.push({ sender: 'bot', text: '🤖 এক্সেসরিজ স্টক বটে স্বাগতম! যেকোনো প্রোডাক্টের নাম লিখুন বা নিচের বাটনে চাপুন।' });
-        }
-        box.innerHTML = accChat.map((m) => {
-          if (m.sender === 'user') {
-            return `<div class="flex justify-end msg-anim"><div class="max-w-[80%] rounded-2xl bg-teal-600 px-3.5 py-2 text-xs text-white sm:text-sm">${esc(m.text)}</div></div>`;
-          }
-          if (m.type === 'list') {
-            const rows = (m.items || []).map((it) => `
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs dark:border-slate-700 dark:bg-slate-800">
-                <div class="flex justify-between font-bold"><span>${esc(it.name)}</span><span class="text-emerald-600">${enToBn(it.stock || 0)} পিস</span></div>
-                <div class="mt-1 text-slate-600 dark:text-slate-300">কেনা: ${fmtTk(it.buyPrice)} | বিক্রি: ${fmtTk(it.sellPrice)}</div>
-              </div>
-            `).join('') || '<div class="text-xs text-slate-500">কোনো আইটেম নেই।</div>';
-            return `<div class="flex justify-start msg-anim"><div class="w-full max-w-[90%] space-y-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"><div class="text-xs font-bold">${esc(m.title)}</div>${rows}</div></div>`;
-          }
-          return `<div class="flex justify-start msg-anim"><div class="max-w-[85%] whitespace-pre-line rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs dark:border-slate-800 dark:bg-slate-900 sm:text-sm">${esc(m.text)}</div></div>`;
-        }).join('');
-        box.scrollTop = box.scrollHeight;
+      var q = Number(item.qty || 0);
+      var s = Number(item.sold || 0);
+      if (q <= 0) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "ইতিমধ্যে স্টক আউট!";
+        return;
       }
 
-      window.openNoticeConfigModal = function () {
-        document.getElementById('cfgFirebaseUrl').value = cfg.firebaseUrl;
-        document.getElementById('cfgExRoom').value = cfg.exRoom;
-        document.getElementById('cfgAccRoom').value = cfg.accRoom;
-        document.getElementById('cloudConfigModal').classList.remove('hidden');
-      };
+      fetch(DB_URL + "/" + getAdminPath() + "/" + id + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          qty: q - 1,
+          sold: s + 1,
+          status: (q - 1) === 0 ? "STOCK_OUT" : "AVAILABLE",
+          lastSoldAt: Date.now()
+        })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          msg.style.color = "#fcd34d";
+          msg.textContent = (q - 1) === 0 ? "বিক্রি হয়েছে — স্টক আউট!" : "১ পিস বিক্রি হয়েছে! বাকি স্টক: " + (q - 1);
+          syncAll();
+        })
+        .catch(function (e) {
+          msg.style.color = "#fca5a5";
+          msg.textContent = "বিক্রি আপডেট হয়নি: " + e.message;
+        });
+    }
 
-      window.closeCloudConfigModal = function () {
-        document.getElementById('cloudConfigModal').classList.add('hidden');
-      };
+    function deleteAdminStock(id) {
+      fetch(DB_URL + "/" + getAdminPath() + "/" + id + ".json", { method: "DELETE" })
+        .then(function () { syncAll(); })
+        .catch(function () {});
+    }
 
-      window.saveCloudConfig = function () {
-        cfg.firebaseUrl = (document.getElementById('cfgFirebaseUrl').value || '').trim() || DEFAULT_CFG.firebaseUrl;
-        cfg.exRoom = (document.getElementById('cfgExRoom').value || '').trim() || DEFAULT_CFG.exRoom;
-        cfg.accRoom = (document.getElementById('cfgAccRoom').value || '').trim() || DEFAULT_CFG.accRoom;
-        localStorage.setItem(KEYS.CFG, JSON.stringify(cfg));
-        closeCloudConfigModal();
-        pullAllLive();
-      };
-
-      window.toggleTheme = function () {
-        const dark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem(KEYS.THEME, dark ? 'dark' : 'light');
-        document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
-      };
-
-      if (localStorage.getItem(KEYS.THEME) === 'dark') {
-        document.documentElement.classList.add('dark');
-        document.getElementById('themeIcon').textContent = '☀️';
-      }
-
-      loadAllLocal();
-      updateHomeSummaries();
-      renderExchangeSection();
-      renderAccSummary();
-      pullAllLive();
-      setInterval(pullAllLive, 7000);
-    })();
+    syncAll();
+    setInterval(syncAll, 4000);
   </script>
 </body>
 </html>
