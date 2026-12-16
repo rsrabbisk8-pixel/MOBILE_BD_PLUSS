@@ -1,4 +1,4 @@
-name: Build MOBILE BD User APK
+name: Build MOBILE BD APK
 
 on:
   push:
@@ -26,14 +26,22 @@ jobs:
       - name: Install Cordova & Build MOBILE BD APK
         run: |
           npm install -g cordova
-          cordova create userapp com.rsrabbi.mobilebd "MOBILE BD"
-          cp -r www/* userapp/www/
-          cd userapp
-          cordova platform add android
+          cordova create mobilebdapp com.rsrabbi.mobilebd "MOBILE BD"
+          rm -rf mobilebdapp/www/*
+          if [ -f "www/index.html" ]; then
+            cp -r www/* mobilebdapp/www/
+          elif [ -f "index.html" ]; then
+            cp index.html mobilebdapp/www/index.html
+          else
+            echo "ERROR: index.html not found in www/ or root!"
+            exit 1
+          fi
+          cd mobilebdapp
+          cordova platform add android@13
           cordova build android
 
       - name: Upload MOBILE BD APK
         uses: actions/upload-artifact@v4
         with:
           name: MOBILE-BD-APK
-          path: userapp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          path: mobilebdapp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
